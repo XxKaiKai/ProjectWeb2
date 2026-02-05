@@ -1,7 +1,3 @@
-#!/usr/bin/env python3
-# update_db_only.py
-# อัพเดตข้อมูลในตาราง metacritic_games และ steam_games
-# ไม่แตะ image_url และไม่ใส่ last_scraped
 
 import re
 import time
@@ -25,8 +21,8 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 session = requests.Session()
 session.headers.update(HEADERS)
 
-SLEEP_BETWEEN = 0.8   # หน่วงระหว่าง request (gentle)
-VERBOSE = True        # ถ้าอยากให้เงียบ ตั้งเป็น False
+SLEEP_BETWEEN = 0.8  
+VERBOSE = True       
 
 # ====== DB helper ======
 def db_connect():
@@ -34,9 +30,9 @@ def db_connect():
 
 # ====== Date helpers ======
 _date_regex = re.compile(
-    r'([A-Za-z]{3,}\s+\d{1,2},\s*\d{4}|'      # Feb 25, 2022
-    r'\d{1,2}\s+[A-Za-z]{3,}\s+\d{4}|'        # 25 Feb 2022
-    r'\d{4}-\d{2}-\d{2})'                     # 2022-02-25
+    r'([A-Za-z]{3,}\s+\d{1,2},\s*\d{4}|'     
+    r'\d{1,2}\s+[A-Za-z]{3,}\s+\d{4}|'        
+    r'\d{4}-\d{2}-\d{2})'                   
 )
 
 def extract_date_from_text(text):
